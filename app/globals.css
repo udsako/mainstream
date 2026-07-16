@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0A;
+  background-image: radial-gradient(circle at 15% 0%, rgba(241, 90, 36, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(241, 90, 36, 0.04), transparent 35%);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display headings read tighter and sharper at Anton's weight */
+h1, h2, h3, .font-display {
+  letter-spacing: 0.01em;
+}
+
+p {
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Court-line section divider: center circle + free-throw arc motif */
+.court-divider {
+  position: relative;
+  height: 64px;
+  width: 100%;
+  overflow: hidden;
+}
+.court-divider svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Jersey-style outlined text used sparingly for the signature hero type */
+.jersey-outline {
+  -webkit-text-stroke: 2px #F15A24;
+  color: transparent;
+}
+
+/* Visible keyboard focus, brand-colored */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #F15A24;
+  outline-offset: 3px;
+}
+
+/* Scoreboard ticker track duplicated in markup for seamless loop */
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+
+.stat-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared card treatment: subtle lift + glow on hover, used across
+   opportunity cards, about cards, and the hero info card. */
+.mc-card {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(241, 90, 36, 0.08);
+}
+
+/* Shared primary button glow */
+.mc-btn-primary {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.mc-btn-primary:hover {
+  box-shadow: 0 4px 24px rgba(241, 90, 36, 0.35);
+  transform: translateY(-1px);
+}
